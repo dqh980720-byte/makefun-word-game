@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDWEAVE — weave words through the warm trail</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="brand">
+      <h1>WORDWEAVE</h1>
+      <p class="tagline">weave words through the warm trail</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="label">Best</span><strong id="best">0</strong></div>
+      <div class="stat"><span class="label">Level</span><strong id="level">1</strong></div>
+      <div class="stat"><span class="label">Time</span><strong id="time">2:00</strong></div>
+      <div class="stat chain"><span class="label">Chain</span><strong id="chain">WEAVE x1</strong></div>
+    </div>
+    <div class="timebar"><div id="timefill"></div></div>
+  </header>
+
+  <main class="table">
+    <section class="play">
+      <div id="board" class="board" role="grid" aria-label="Letter board"></div>
+      <p id="wordline" class="wordline" aria-live="polite">Trace letters to spell a word…</p>
+      <div class="controls">
+        <button id="submitbtn" class="btn primary" type="button">Submit word</button>
+        <button id="clearbtn" class="btn" type="button">Clear</button>
+        <button id="hintbtn" class="btn" type="button">Hint (3) -20</button>
+        <button id="shufflebtn" class="btn" type="button">Shuffle (3)</button>
+        <button id="pausebtn" class="btn" type="button">Pause</button>
+        <button id="soundbtn" class="btn" type="button">Sound on</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel howto">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Trace</b> touching letters — up, down, sideways or diagonal — to spell a word of 3+ letters.</li>
+          <li><b>Submit</b> it: click the last letter again, press Enter, or hit Submit word.</li>
+          <li><b>Weave!</b> A scored word leaves its cells <span class="warm-word">warm</span> for 12 seconds. Start your next word on a warm cell to grow the chain: x2, x3, x4, x5.</li>
+          <li><b>Gold letters ★</b> are worth double. Longer words earn a length bonus.</li>
+          <li>Every 250 points you level up and gain +10 seconds. You have 2:00 — how many words can you weave?</li>
+        </ol>
+        <p class="keys"><b>Mouse:</b> click tiles &nbsp;·&nbsp; <b>Keys:</b> arrows move, Space adds a letter, Enter submits, Backspace trims, Esc clears, H hint, F shuffle, P pause.</p>
+      </section>
+      <section class="panel found-panel">
+        <h2>Words found <span id="foundcount" class="count">0</span></h2>
+        <ul id="found" class="found"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <p class="eyebrow">A word game people want to play</p>
+      <h2>WORDWEAVE</h2>
+      <p class="pitch">Spell words on a 5×5 board of letters — then <b>weave</b> them together. Every word you score leaves its trail <span class="warm-word">warm</span>: begin your next word on a glowing cell and the chain multiplies your points. Chase gold letters, level up, and beat the clock.</p>
+      <div class="rules">
+        <div><span class="num">1</span><p><b>Trace</b> adjacent letters to spell a word (3+ letters).</p></div>
+        <div><span class="num">2</span><p><b>Submit</b> — click the last letter again, press Enter, or use Submit word.</p></div>
+        <div><span class="num">3</span><p><b>Weave</b> — start on a warm cell to chain x2, x3, x4, x5.</p></div>
+        <div><span class="num">4</span><p><b>Gold ★</b> letters score double. 250 pts = level up (+10s).</p></div>
+      </div>
+      <p class="keys"><b>Mouse:</b> click tiles &nbsp;·&nbsp; <b>Keys:</b> arrows + Space to trace, Enter to submit, H hint, F shuffle, P pause.</p>
+      <button id="startbtn" class="btn primary big" type="button">Start weaving</button>
+      <p class="fine">120 seconds · no two games alike · your best score is saved on this computer</p>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay" hidden>
+    <div class="card small">
+      <h2>Paused</h2>
+      <p>Take a breath. The letters will wait.</p>
+      <button id="resumebtn" class="btn primary big" type="button">Resume</button>
+      <button id="restartbtn" class="btn big" type="button">Restart game</button>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card">
+      <p class="eyebrow">Time's up!</p>
+      <h2>Round over</h2>
+      <p id="newbest" class="newbest" hidden>★ New best score! ★</p>
+      <div class="finalstats">
+        <div><span>Score</span><strong id="finalscore">0</strong></div>
+        <div><span>Best</span><strong id="finalbest">0</strong></div>
+        <div><span>Words</span><strong id="finalwords">0</strong></div>
+        <div><span>Level</span><strong id="finallevel">1</strong></div>
+      </div>
+      <p class="bestword">Best word: <b id="finalbestword">—</b></p>
+      <h3>Your top words</h3>
+      <ul id="finalist" class="found"></ul>
+      <button id="againbtn" class="btn primary big" type="button">Play again</button>
+      <p class="fine">Tip: start each new word on a warm cell to keep the weave chain alive.</p>
+    </div>
+  </section>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
